@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Suites — A Casa Bianca, Porticcio</title>
+  <meta name="description" content="8 appartements-suites de 40 à 100 m² à Porticcio, vue mer ou montagne, terrasses privées, cuisines équipées. Certaines avec piscine ou spa privé." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    .page-hero { min-height: 52vh; padding-top: 0; }
+    .page-hero-bg {
+      background-image: url('https://a-casabianca.fr/wp-content/uploads/2025/10/20251002_113315-scaled-e1759418600437.jpg');
+      background-size: cover; background-position: center;
+    }
+    .page-hero-bg::after {
+      background: linear-gradient(to top, rgba(10,20,20,0.82) 0%, rgba(10,20,20,0.18) 100%);
+    }
+
+    /* ── Intro ──────────────────────────────── */
+    .suites-intro {
+      padding: 5rem 4vw; background: var(--white); text-align: center;
+    }
+    .suites-intro p {
+      max-width: 660px; margin: 1.4rem auto 0;
+      font-size: 1.05rem; font-weight: 300; line-height: 1.85; color: var(--text-light);
+    }
+
+    /* ── Suites Grid (overview) ─────────────── */
+    .suites-overview {
+      padding: 0 4vw 2rem; background: var(--white);
+    }
+    .suites-overview-inner { max-width: 1300px; margin: 0 auto; }
+
+    .suites-filter {
+      display: flex; align-items: center; gap: 0.8rem;
+      flex-wrap: wrap; margin-bottom: 3rem;
+    }
+    .filter-btn {
+      padding: 0.45rem 1.2rem;
+      background: transparent; color: var(--text-light);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 50px; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--teal); border-color: var(--teal); color: #fff;
+    }
+
+    .suites-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .suite-card {
+      background: var(--white);
+      border: 1px solid var(--sand-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .suite-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 56px rgba(28,53,52,0.1);
+    }
+
+    .suite-card-img {
+      width: 100%; aspect-ratio: 4/3;
+      overflow: hidden; position: relative;
+      cursor: pointer;
+    }
+    .suite-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 0.7s ease;
+    }
+    .suite-card-img img[style*="display:none"] { display: none !important; }
+    .suite-card:hover .suite-card-img img:first-child { transform: scale(1.05); }
+
+    .suite-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border-radius: 2px; z-index: 2;
+    }
+    .badge-mer    { background: var(--teal); color: #fff; }
+    .badge-mtn    { background: rgba(255,255,255,0.9); color: var(--ink); }
+    .badge-prestige { background: var(--gold); color: #fff; }
+    .badge-pool   { background: #2196f3; color: #fff; }
+
+    .suite-card-body { padding: 1.8rem; }
+
+    .suite-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .suite-card-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem;
+      font-size: 0.76rem; font-weight: 500; color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    .suite-card-meta span {
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .suite-card-meta [data-lucide] {
+      width: 13px; height: 13px; stroke: var(--teal); flex-shrink: 0;
+    }
+
+    .suite-card-desc {
+      font-size: 0.86rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-light); margin-bottom: 1.4rem;
+    }
+
+    .suite-features {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.6rem;
+    }
+    .feature-tag {
+      padding: 0.25rem 0.65rem;
+      background: rgba(82,179,174,0.08);
+      color: var(--teal-dark);
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase;
+      border-radius: 2px; border: 1px solid rgba(82,179,174,0.18);
+    }
+
+    .suite-card-footer {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--sand-dark);
+    }
+    .price-from { font-size: 0.62rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 400; color: var(--teal); line-height: 1;
+    }
+    .price-unit { font-size: 0.72rem; color: var(--text-light); }
+
+    /* ── Photo Gallery Button ───────────────── */
+    .gallery-btn {
+      position: absolute; bottom: 0.8rem; right: 0.8rem;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      background: rgba(0,0,0,0.55); color: #fff;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border-radius: 2px; backdrop-filter: blur(4px);
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .gallery-btn:hover { background: var(--teal); }
+    .gallery-btn [data-lucide] { width: 13px; height: 13px; }
+
+    /* ── Infos communes ─────────────────────── */
+    .suites-common {
+      padding: 5rem 4vw;
+      background: var(--teal-deep);
+    }
+    .suites-common .section-label { color: var(--teal-light); }
+    .suites-common .section-title { color: #fff; }
+
+    .common-grid {
+      max-width: 1000px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    }
+    .common-item { text-align: center; }
+    .common-icon {
+      width: 52px; height: 52px; margin: 0 auto 0.8rem;
+      background: rgba(82,179,174,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(82,179,174,0.25);
+    }
+    .common-icon [data-lucide] { width: 22px; height: 22px; stroke: var(--teal-light); }
+    .common-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400; color: #fff; margin-bottom: 0.3rem;
+    }
+    .common-desc {
+      font-size: 0.78rem; font-weight: 300; line-height: 1.6;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 1050px) { .suites-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) {
+      .suites-cards { grid-template-columns: 1fr; }
+      .common-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────── -->
+  <nav id="navbar" class="solid">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="A Casa Bianca" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">La Résidence</a></li>
+      <li><a href="suites.html" class="active">Suites</a></li>
+      <li><a href="activites.html">Activités</a></li>
+      <li><a href="porticcio.html">Porticcio</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+      <li><a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-nav" target="_blank">Réserver</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────── -->
+  <div class="page-hero" style="padding-top:7rem">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <span class="section-label">8 appartements-suites</span>
+      <h1>Nos <em>Suites</em></h1>
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Accueil</a><span>/</span><span>Suites</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Intro ────────────────────────────── -->
+  <div class="suites-intro">
+    <span class="section-label reveal">De 40 à 100 m²</span>
+    <h2 class="section-title reveal reveal-delay-1">L'indépendance du gîte,<br>le confort de <em>l'hôtel</em></h2>
+    <p class="reveal reveal-delay-2">
+      Nos 8 appartements-suites accueillent de 2 à 6 personnes. Chacun dispose d'une cuisine équipée,
+      d'une terrasse privée, du linge de lit et de bain, du Wi-Fi, de la climatisation et d'une place
+      de parking. Certaines suites offrent en plus une piscine ou un spa privatif.
+    </p>
+  </div>
+
+  <!-- ── Cards Suites ─────────────────────── -->
+  <section class="suites-overview">
+    <div class="suites-overview-inner">
+
+      <div class="suites-filter reveal">
+        <button class="filter-btn active" data-filter="all">Toutes</button>
+        <button class="filter-btn" data-filter="mer">Vue Mer</button>
+        <button class="filter-btn" data-filter="montagne">Vue Montagne</button>
+        <button class="filter-btn" data-filter="piscine">Piscine / Spa</button>
+        <button class="filter-btn" data-filter="famille">Familiales (6 pers.)</button>
+      </div>
+
+      <div class="suites-cards">
+
+        <!-- Suite Aïtone -->
+        <div class="suite-card reveal reveal-delay-1" data-tags="mer piscine famille" id="aitone">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aitone-1-min-e1637255996586.jpeg" alt="Suite Aïtone" loading="lazy" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone_spa-mini-e1643114089213.jpeg" alt="Suite Aïtone — Spa" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone-spa-4-scaled.jpg" alt="Suite Aïtone — Spa" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone-vue-scaled.jpg" alt="Suite Aïtone — Vue" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone-terrasse-scaled.jpg" alt="Suite Aïtone — Terrasse" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone-table-spa-scaled.jpg" alt="Suite Aïtone — Terrasse spa" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aitone-5-min-scaled.jpg" alt="Suite Aïtone" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aitone-6-min-scaled.jpg" alt="Suite Aïtone" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aitone-7-min-scaled.jpg" alt="Suite Aïtone" style="display:none" />
+            <img data-lightbox data-gallery="aitone" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aitone-8-min-scaled.jpg" alt="Suite Aïtone" style="display:none" />
+            <span class="suite-badge badge-prestige">Prestige</span>
+            <button class="gallery-btn" onclick="LightBox.open('aitone',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Aïtone</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–6 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 100 m² + 30 m² terrasse</span>
+              <span><i data-lucide="waves"></i> Vue mer</span>
+            </div>
+            <p class="suite-card-desc">Notre suite la plus spacieuse : 3 chambres, salon-cuisine ouvert, grande terrasse face à la mer et spa privé. Idéale pour les familles ou groupes d'amis.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Spa privé</span>
+              <span class="feature-tag">3 chambres</span>
+              <span class="feature-tag">Cuisine équipée</span>
+              <span class="feature-tag">Terrasse 30 m²</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite Nino -->
+        <div class="suite-card reveal reveal-delay-2" data-tags="mer famille" id="nino">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-1-scaled.jpg" alt="Suite Nino" loading="lazy" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-2-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-3-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-4-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-5-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-6-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-7-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <img data-lightbox data-gallery="nino" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Nino-8-scaled.jpg" alt="Suite Nino" style="display:none" />
+            <span class="suite-badge badge-mer">Vue Mer</span>
+            <button class="gallery-btn" onclick="LightBox.open('nino',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Nino</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–6 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 100 m² + 30 m² terrasse</span>
+              <span><i data-lucide="waves"></i> Vue mer (balcon)</span>
+            </div>
+            <p class="suite-card-desc">Vaste suite en duplex avec 3 chambres et balcon vue mer. Grand espace de vie lumineux, cuisine équipée et jusqu'à 6 couchages dont 2 canapés-lits.</p>
+            <div class="suite-features">
+              <span class="feature-tag">3 chambres</span>
+              <span class="feature-tag">Balcon vue mer</span>
+              <span class="feature-tag">6 couchages</span>
+              <span class="feature-tag">1er étage</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chalet de la Plage -->
+        <div class="suite-card reveal reveal-delay-3" data-tags="mer famille" id="chalet">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet7-scaled.jpeg" alt="Chalet de la Plage" loading="lazy" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet1.jpg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet2-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet3.png" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet4-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet5-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet6-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet8-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet9-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet10.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <img data-lightbox data-gallery="chalet" src="https://a-casabianca.fr/wp-content/uploads/2025/04/Chalet11-scaled.jpeg" alt="Chalet de la Plage" style="display:none" />
+            <span class="suite-badge badge-mer">Vue Mer</span>
+            <button class="gallery-btn" onclick="LightBox.open('chalet',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Chalet de la Plage</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> Jusqu'à 5 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 60 m² + 30 m² terrasse</span>
+              <span><i data-lucide="waves"></i> Vue mer</span>
+            </div>
+            <p class="suite-card-desc">À deux pas de la plage de la Viva, ce chalet au charme authentique offre une terrasse de plain-pied, deux chambres et un vaste espace de vie lumineux.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Proche plage</span>
+              <span class="feature-tag">Terrasse plain-pied</span>
+              <span class="feature-tag">5 couchages</span>
+              <span class="feature-tag">Barbecue</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite San Petru -->
+        <div class="suite-card reveal reveal-delay-1" data-tags="mer piscine" id="san-petru">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-1-e1637251352303.jpeg" alt="Suite San Petru" loading="lazy" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-2-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-3-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-petru-4-e1637416097225.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-petru-5--scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-6-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-7-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-8-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <img data-lightbox data-gallery="san-petru" src="https://a-casabianca.fr/wp-content/uploads/2021/11/San-Petru-9-scaled.jpg" alt="Suite San Petru" style="display:none" />
+            <span class="suite-badge badge-pool">Piscine privée</span>
+            <button class="gallery-btn" onclick="LightBox.open('san-petru',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite San Petru</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–4 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 40 m² + 30 m² terrasse</span>
+              <span><i data-lucide="waves"></i> Vue mer</span>
+            </div>
+            <p class="suite-card-desc">L'unique suite avec piscine privée (ouverte du 15 mai au 30 sept.), accès spa et grande terrasse face à la mer avec barbecue. Un vrai coin de paradis.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Piscine privée</span>
+              <span class="feature-tag">Accès spa</span>
+              <span class="feature-tag">Barbecue</span>
+              <span class="feature-tag">Vue mer</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite Paomia -->
+        <div class="suite-card reveal reveal-delay-2" data-tags="mer" id="paomia">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-1-scaled.jpg" alt="Suite Paomia" loading="lazy" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-2-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-3-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-4-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-5-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-6-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-7.jpeg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Paomia-8-scaled.jpg" alt="Suite Paomia" style="display:none" />
+            <img data-lightbox data-gallery="paomia" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Paomia-sdb-mini-scaled.jpg" alt="Suite Paomia — Salle de bain" style="display:none" />
+            <span class="suite-badge badge-mer">Vue Mer</span>
+            <button class="gallery-btn" onclick="LightBox.open('paomia',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Paomia</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–4 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 40 m² + 15 m² terrasse</span>
+              <span><i data-lucide="waves"></i> Vue mer</span>
+            </div>
+            <p class="suite-card-desc">Suite au rez-de-chaussée, lumineuse et ouverte sur l'extérieur. Baignoire, cuisine équipée et terrasse avec vue mer pour des réveils face au golfe d'Ajaccio.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Baignoire</span>
+              <span class="feature-tag">Rez-de-chaussée</span>
+              <span class="feature-tag">Vue mer</span>
+              <span class="feature-tag">Lit queen</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite Aliva -->
+        <div class="suite-card reveal reveal-delay-3" data-tags="montagne piscine" id="aliva">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-1-min-scaled.jpg" alt="Suite Aliva" loading="lazy" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-2-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-3-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-4-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-5-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-6-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-7-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <img data-lightbox data-gallery="aliva" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Aliva-8-min-scaled.jpg" alt="Suite Aliva" style="display:none" />
+            <span class="suite-badge badge-pool">Spa privé</span>
+            <button class="gallery-btn" onclick="LightBox.open('aliva',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Aliva</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–4 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 40 m² + 30 m² terrasse</span>
+              <span><i data-lucide="mountain"></i> Vue montagne</span>
+            </div>
+            <p class="suite-card-desc">Détente absolue sur la grande terrasse avec spa/jacuzzi privatif face aux reliefs corses. Espace de vie cosy, cuisine équipée et ambiance apaisante.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Jacuzzi privé</span>
+              <span class="feature-tag">Terrasse 30 m²</span>
+              <span class="feature-tag">Vue montagne</span>
+              <span class="feature-tag">Rez-de-chaussée</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite Roccapina -->
+        <div class="suite-card reveal reveal-delay-1" data-tags="montagne" id="roccapina">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-1-scaled.jpg" alt="Suite Roccapina" loading="lazy" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-2-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-3-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-4-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-5-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-6-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-7-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <img data-lightbox data-gallery="roccapina" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Roccapina-8-scaled.jpg" alt="Suite Roccapina" style="display:none" />
+            <span class="suite-badge badge-mtn">Vue Montagne</span>
+            <button class="gallery-btn" onclick="LightBox.open('roccapina',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Roccapina</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–4 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 40 m² + 15 m² terrasse</span>
+              <span><i data-lucide="mountain"></i> Vue montagne</span>
+            </div>
+            <p class="suite-card-desc">Suite calme et reposante côté montagne, idéale pour un séjour ressourçant. Terrasse privée, cuisine bien équipée et décoration soignée aux tons naturels.</p>
+            <div class="suite-features">
+              <span class="feature-tag">Vue maquis</span>
+              <span class="feature-tag">1er étage</span>
+              <span class="feature-tag">Calme absolu</span>
+              <span class="feature-tag">Lit queen</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suite Valinco -->
+        <div class="suite-card reveal reveal-delay-2" data-tags="montagne" id="valinco">
+          <div class="suite-card-img">
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-1-scaled.jpg" alt="Suite Valinco" loading="lazy" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-2-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-3-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-4-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-5-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-6-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2021/11/Valinco-7-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <img data-lightbox data-gallery="valinco" src="https://a-casabianca.fr/wp-content/uploads/2022/01/Valinco-8-scaled.jpg" alt="Suite Valinco" style="display:none" />
+            <span class="suite-badge badge-mtn">Vue Montagne</span>
+            <button class="gallery-btn" onclick="LightBox.open('valinco',0)">
+              <i data-lucide="camera"></i> Voir les photos
+            </button>
+          </div>
+          <div class="suite-card-body">
+            <h3 class="suite-card-name">Suite Valinco</h3>
+            <div class="suite-card-meta">
+              <span><i data-lucide="users"></i> 2–4 pers.</span>
+              <span><i data-lucide="maximize-2"></i> 40 m² + 15 m² terrasse</span>
+              <span><i data-lucide="mountain"></i> Vue montagne</span>
+            </div>
+            <p class="suite-card-desc">Au premier étage, la Suite Valinco profite d'une belle luminosité et d'une terrasse ouverte sur la végétation corse. Cuisine équipée et décoration moderne.</p>
+            <div class="suite-features">
+              <span class="feature-tag">1er étage</span>
+              <span class="feature-tag">Très lumineux</span>
+              <span class="feature-tag">Vue maquis</span>
+              <span class="feature-tag">Lit queen</span>
+            </div>
+            <div class="suite-card-footer">
+              <div>
+                <div class="price-from">À partir de</div>
+                <div class="price-amount">Sur <span class="price-unit">devis</span></div>
+              </div>
+              <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /suites-cards -->
+    </div>
+  </section>
+
+  <!-- ── Équipements communs ───────────────── -->
+  <section class="suites-common">
+    <div class="section-header">
+      <span class="section-label reveal">Toutes les suites</span>
+      <h2 class="section-title reveal reveal-delay-1">Inclus dans chaque suite</h2>
+    </div>
+    <div class="common-grid">
+      <div class="common-item reveal reveal-delay-1">
+        <div class="common-icon"><i data-lucide="snowflake"></i></div>
+        <div class="common-name">Climatisation</div>
+        <div class="common-desc">Climatisation réversible dans toutes les pièces</div>
+      </div>
+      <div class="common-item reveal reveal-delay-2">
+        <div class="common-icon"><i data-lucide="wifi"></i></div>
+        <div class="common-name">Wi-Fi gratuit</div>
+        <div class="common-desc">Connexion haut débit incluse</div>
+      </div>
+      <div class="common-item reveal reveal-delay-3">
+        <div class="common-icon"><i data-lucide="utensils"></i></div>
+        <div class="common-name">Cuisine équipée</div>
+        <div class="common-desc">Induction, four, lave-vaisselle, cafetière</div>
+      </div>
+      <div class="common-item reveal reveal-delay-4">
+        <div class="common-icon"><i data-lucide="bed"></i></div>
+        <div class="common-name">Linge inclus</div>
+        <div class="common-desc">Linge de lit et de bain fournis</div>
+      </div>
+      <div class="common-item reveal reveal-delay-1">
+        <div class="common-icon"><i data-lucide="leaf"></i></div>
+        <div class="common-name">Terrasse privée</div>
+        <div class="common-desc">Patio ou terrasse avec mobilier de jardin</div>
+      </div>
+      <div class="common-item reveal reveal-delay-2">
+        <div class="common-icon"><i data-lucide="car"></i></div>
+        <div class="common-name">Parking</div>
+        <div class="common-desc">1 place de parking par suite (40 m)</div>
+      </div>
+      <div class="common-item reveal reveal-delay-3">
+        <div class="common-icon"><i data-lucide="sparkles"></i></div>
+        <div class="common-name">Ménage fin séjour</div>
+        <div class="common-desc">Ménage de fin de séjour inclus</div>
+      </div>
+      <div class="common-item reveal reveal-delay-4">
+        <div class="common-icon"><i data-lucide="paw-print"></i></div>
+        <div class="common-name">Animaux acceptés</div>
+        <div class="common-desc">Caution de 300 € demandée à l'arrivée</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────── -->
+  <section id="cta">
+    <span class="section-label reveal">Disponibilités 2025–2026</span>
+    <h2 class="section-title reveal reveal-delay-1">Prêt à réserver<br><em>votre suite</em> ?</h2>
+    <p class="reveal reveal-delay-2">Séjour min. 2 nuits (mars–mai, oct.) · 6 nuits (juil.–août) · Taxe de séjour 1 €/pers./jour</p>
+    <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-cta reveal reveal-delay-3" target="_blank">✦ &nbsp;Voir les disponibilités</a>
+  </section>
+
+  <!-- ── Footer ───────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="A Casa Bianca" />
+          <p>Résidence hôtelière 8 suites à Porticcio, face à la mer dans le Golfe d'Ajaccio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="suites.html">Nos Suites</a></li>
+            <li><a href="activites.html">Activités</a></li>
+            <li><a href="porticcio.html">Porticcio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Suites</h4>
+          <ul>
+            <li><a href="#aitone">Suite Aïtone</a></li>
+            <li><a href="#san-petru">Suite San Petru</a></li>
+            <li><a href="#chalet">Chalet de la Plage</a></li>
+            <li><a href="#paomia">Suite Paomia</a></li>
+            <li><a href="#nino">Suite Nino</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin"></i>
+            <span>410 Route Dép. 55<br>20166 Porticcio, Corse du Sud</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone"></i>
+            <span>+33 (0)7 85 26 31 36</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail"></i>
+            <span>contact@a-casabianca.fr</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 A Casa Bianca — Résidence Hôtelière, Porticcio. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/casabiancaporticcio/" class="social-link" target="_blank">ig</a>
+          <a href="https://www.facebook.com/casabiancaporticcio/" class="social-link" target="_blank">fb</a>
+          <a href="https://www.tripadvisor.fr/Hotel_Review-g196483-d12906909-Reviews-A_Casa_Bianca-Porticcio_Corse_du_Sud_Corsica.html" class="social-link" target="_blank">ta</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lightbox.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Filtres suites
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.suite-card').forEach(card => {
+          const tags = card.dataset.tags || '';
+          card.style.display = (filter === 'all' || tags.includes(filter)) ? '' : 'none';
+        });
+      });
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

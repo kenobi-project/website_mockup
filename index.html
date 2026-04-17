@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Casa Bianca — Résidence Hôtelière à Porticcio, Corse</title>
+  <meta name="description" content="Résidence hôtelière 8 suites à Porticcio, face à la mer dans le Golfe d'Ajaccio. Confort moderne, cuisines équipées, accès direct plage de la Viva." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    /* ── Hero ───────────────────────────────── */
+    #accueil {
+      position: relative; height: 100vh; min-height: 680px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://a-casabianca.fr/wp-content/uploads/2025/10/IMG-20250929-WA0020.jpg');
+      background-size: cover; background-position: center 40%;
+      transform: scale(1.04); transition: transform 8s ease-out;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(160deg, rgba(15,30,28,0.65) 0%, rgba(82,179,174,0.18) 55%, rgba(15,30,28,0.55) 100%);
+    }
+    #accueil.loaded .hero-bg { transform: scale(1); }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 2rem; color: #fff;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--teal-light);
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 10vw, 9rem); font-weight: 300; line-height: 0.92; color: #fff;
+      margin: 1.2rem 0 0.6rem;
+      opacity: 0; transform: translateY(30px); animation: fadeUp 1s 0.55s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--teal-light); }
+    .hero-subtitle {
+      font-size: clamp(0.78rem, 1.4vw, 0.92rem); font-weight: 300;
+      letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.7);
+      margin-bottom: 3rem;
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px); animation: fadeUp 0.9s 1s forwards;
+    }
+    .btn-hero-main {
+      padding: 0.9rem 2.6rem; background: var(--teal); color: #fff;
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: 2px solid var(--teal); border-radius: var(--radius); transition: all var(--transition);
+    }
+    .btn-hero-main:hover {
+      background: var(--teal-dark); border-color: var(--teal-dark); transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(82,179,174,0.35);
+    }
+    .btn-hero-ghost {
+      padding: 0.9rem 2.6rem; background: transparent; color: rgba(255,255,255,0.88);
+      font-family: 'Jost', sans-serif; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      border: 2px solid rgba(255,255,255,0.38); border-radius: var(--radius); transition: all var(--transition);
+    }
+    .btn-hero-ghost:hover { border-color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(255,255,255,0.45); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+      opacity: 0; animation: fadeUp 1s 1.4s forwards;
+    }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.5)); animation: scrollPulse 2s 1.8s infinite; }
+    .hero-wave { position: absolute; bottom: 0; left: 0; right: 0; pointer-events: none; }
+    .hero-wave svg { display: block; }
+
+    /* ── Chiffres clés ──────────────────────── */
+    #chiffres {
+      background: var(--teal-deep); padding: 3rem 4vw;
+    }
+    .chiffres-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 0; text-align: center;
+    }
+    .chiffre-item {
+      padding: 1.5rem 2rem; position: relative;
+    }
+    .chiffre-item + .chiffre-item::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 1px; background: rgba(255,255,255,0.1);
+    }
+    .chiffre-icon {
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.6rem;
+    }
+    .chiffre-icon [data-lucide] { width: 24px; height: 24px; stroke: var(--teal-light); }
+    .chiffre-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: #fff; line-height: 1;
+    }
+    .chiffre-label {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem;
+    }
+
+    /* ── About ──────────────────────────────── */
+    #about { padding: 8rem 4vw; background: var(--white); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-visual { position: relative; }
+    .about-photo { width: 100%; aspect-ratio: 4/5; border-radius: 2px; overflow: hidden; cursor: pointer; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .about-photo:hover img { transform: scale(1.03); }
+    .about-badge {
+      position: absolute; bottom: -2rem; right: -2rem;
+      width: 120px; height: 120px;
+      background: var(--sand); border: 1px solid var(--sand-dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 1rem;
+    }
+    .badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; color: var(--teal); }
+    .badge-text { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+    .about-text .section-title { margin-bottom: 0.5rem; }
+    .divider { width: 40px; height: 2px; background: var(--teal); margin: 1.6rem 0; }
+    .about-text p { font-size: 0.97rem; font-weight: 300; line-height: 1.85; color: var(--text-light); margin-bottom: 1.1rem; }
+    .about-stats { display: flex; gap: 3rem; margin-top: 2.5rem; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--ink); line-height: 1; }
+    .stat-label { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-top: 0.25rem; }
+
+    /* ── Nos Univers ────────────────────────── */
+    #univers { padding: 7rem 4vw; background: var(--sand); }
+    .univers-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .univers-card {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      min-height: 480px; display: flex; flex-direction: column; justify-content: flex-end;
+      transition: transform var(--transition); cursor: pointer;
+    }
+    .univers-card:hover { transform: translateY(-6px); }
+    .univers-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.7s ease; }
+    .univers-card:hover .univers-bg { transform: scale(1.05); }
+    .univers-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,20,20,0.88) 0%, rgba(10,20,20,0.08) 55%); }
+    .univers-content { position: relative; z-index: 2; padding: 2.4rem; color: #fff; }
+    .univers-number { font-family: 'Cormorant Garamond', serif; font-size: 4rem; font-weight: 300; line-height: 1; color: rgba(255,255,255,0.1); position: absolute; top: 1.5rem; right: 2rem; }
+    .univers-label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal-light); margin-bottom: 0.6rem; }
+    .univers-title { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 400; line-height: 1.05; color: #fff; margin-bottom: 0.8rem; }
+    .univers-desc { font-size: 0.86rem; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.65); margin-bottom: 1.8rem; }
+    .btn-univers {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.5rem; background: transparent; color: rgba(255,255,255,0.9);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      border: 1.5px solid rgba(255,255,255,0.4); border-radius: var(--radius); transition: all var(--transition);
+    }
+    .btn-univers:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* ── Galerie ────────────────────────────── */
+    #galerie { padding: 7rem 4vw; background: var(--white); }
+    .galerie-grid {
+      max-width: 1300px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 260px); gap: 0.8rem;
+    }
+    .galerie-item { overflow: hidden; border-radius: var(--radius); position: relative; }
+    .galerie-item.span2 { grid-column: span 2; }
+    .galerie-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s ease; }
+    .galerie-item:hover img { transform: scale(1.04); }
+
+    /* ── Bon cadeau teaser ──────────────────── */
+    #bons-cadeaux {
+      padding: 7rem 4vw;
+      background: var(--teal-deep);
+    }
+    #bons-cadeaux .section-label { color: var(--teal-light); }
+    #bons-cadeaux .section-title { color: #fff; }
+    #bons-cadeaux .section-header p { color: rgba(255,255,255,0.55); }
+
+    .gift-teaser-grid {
+      max-width: 1300px; margin: 3rem auto 0;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .gift-teaser-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 2rem 1.8rem;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .gift-teaser-card:hover {
+      background: rgba(82,179,174,0.1); border-color: rgba(82,179,174,0.25);
+      transform: translateY(-4px);
+    }
+    .gift-teaser-icon {
+      width: 44px; height: 44px; background: rgba(82,179,174,0.12);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem; border: 1px solid rgba(82,179,174,0.2);
+    }
+    .gift-teaser-icon [data-lucide] { width: 20px; height: 20px; stroke: var(--teal-light); }
+    .gift-teaser-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #fff; margin-bottom: 0.3rem; }
+    .gift-teaser-price { font-size: 0.78rem; font-weight: 600; color: var(--teal-light); letter-spacing: 0.06em; margin-bottom: 0.7rem; }
+    .gift-teaser-desc { font-size: 0.82rem; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,0.5); }
+
+    .gift-teaser-footer { max-width: 1300px; margin: 2.5rem auto 0; text-align: center; }
+
+    /* ── Avis ───────────────────────────────── */
+    #avis { padding: 7rem 4vw; background: var(--white); }
+
+    .avis-header-row {
+      max-width: 1200px; margin: 0 auto 3rem;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+    }
+    .avis-score {
+      display: flex; align-items: center; gap: 1rem; flex-shrink: 0;
+    }
+    .avis-score-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300; color: var(--teal); line-height: 1;
+    }
+    .avis-score-info { display: flex; flex-direction: column; gap: 0.2rem; }
+    .avis-score-stars { display: flex; gap: 3px; }
+    .avis-score-stars [data-lucide] { width: 16px; height: 16px; stroke: var(--gold); fill: var(--gold); }
+    .avis-score-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); }
+
+    .avis-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .avis-card {
+      background: var(--sand); border-radius: var(--radius); padding: 2rem;
+      border: 1px solid transparent;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .avis-card:hover { border-color: rgba(82,179,174,0.2); transform: translateY(-3px); }
+    .avis-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+    .avis-stars [data-lucide] { width: 14px; height: 14px; stroke: var(--gold); fill: var(--gold); }
+    .avis-text { font-size: 0.88rem; font-weight: 300; line-height: 1.75; color: var(--text-light); font-style: italic; margin-bottom: 1.4rem; }
+    .avis-author { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dark); }
+    .avis-platform { font-size: 0.65rem; font-weight: 400; color: var(--text-light); margin-top: 0.2rem; }
+
+    /* ── Localisation ───────────────────────── */
+    #localisation { padding: 7rem 4vw; background: var(--sand); }
+    .loc-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .loc-infos { }
+    .loc-infos .section-label { margin-bottom: 0.5rem; }
+    .loc-infos .section-title { margin-bottom: 1.6rem; }
+    .loc-detail-list { list-style: none; }
+    .loc-detail-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--sand-dark);
+    }
+    .loc-detail-item:last-child { border-bottom: none; }
+    .loc-icon-wrap {
+      width: 38px; height: 38px; background: rgba(82,179,174,0.12);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid rgba(82,179,174,0.2);
+    }
+    .loc-icon-wrap [data-lucide] { width: 16px; height: 16px; stroke: var(--teal); }
+    .loc-detail-text strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
+    .loc-detail-text span { font-size: 0.82rem; font-weight: 300; color: var(--text-light); line-height: 1.5; }
+
+    .loc-map {
+      border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3;
+      border: 1px solid var(--sand-dark);
+      background: #e8e4df;
+    }
+    .loc-map iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 1000px) {
+      .avis-grid { grid-template-columns: repeat(2, 1fr); }
+      .gift-teaser-grid { grid-template-columns: repeat(2, 1fr); }
+      .chiffres-inner { grid-template-columns: repeat(2, 1fr); }
+      .chiffre-item + .chiffre-item::before { display: none; }
+    }
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .univers-grid { grid-template-columns: 1fr; max-width: 500px; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galerie-item.span2 { grid-column: span 1; }
+      .loc-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .avis-header-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 680px) {
+      .hero-actions { flex-direction: column; align-items: stretch; text-align: center; }
+      .avis-grid { grid-template-columns: 1fr; }
+      .gift-teaser-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr; }
+      .chiffres-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo"><img src="logo.png" alt="A Casa Bianca" /></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">La Résidence</a></li>
+      <li><a href="suites.html">Suites</a></li>
+      <li><a href="activites.html">Activités</a></li>
+      <li><a href="porticcio.html">Porticcio</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+      <li><a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-nav" target="_blank">Réserver</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────── -->
+  <section id="accueil">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Porticcio — Golfe d'Ajaccio, Corse du Sud</p>
+      <h1 class="hero-title">A <em>Casa</em><br>Bianca</h1>
+      <p class="hero-subtitle">Votre résidence de charme face à la mer</p>
+      <div class="hero-actions">
+        <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-hero-main" target="_blank">Réserver votre séjour</a>
+        <a href="#about" class="btn-hero-ghost">Découvrir la résidence</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div><span>Découvrir</span></div>
+    <div class="hero-wave">
+      <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%">
+        <path d="M0 80 L0 40 Q360 0 720 32 Q1080 64 1440 20 L1440 80 Z" fill="#FAFAF8"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── Chiffres clés ────────────────────── -->
+  <div id="chiffres">
+    <div class="chiffres-inner">
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i data-lucide="home"></i></div>
+        <div class="chiffre-num">8</div>
+        <div class="chiffre-label">Suites privatives</div>
+      </div>
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i data-lucide="plane"></i></div>
+        <div class="chiffre-num">15'</div>
+        <div class="chiffre-label">De l'aéroport</div>
+      </div>
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i data-lucide="waves"></i></div>
+        <div class="chiffre-num">2'</div>
+        <div class="chiffre-label">De la plage à pied</div>
+      </div>
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i data-lucide="sun"></i></div>
+        <div class="chiffre-num">360</div>
+        <div class="chiffre-label">Jours de soleil</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── À propos ─────────────────────────── -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-visual reveal">
+        <div class="about-photo">
+          <img
+            src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-Suites-scaled.jpg"
+            alt="A Casa Bianca — la résidence"
+            data-lightbox
+            data-gallery="about"
+          />
+        </div>
+        <div class="about-badge">
+          <span class="badge-num">8</span>
+          <span class="badge-text">Suites<br>Privées</span>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="section-label reveal">Résidence Hôtelière</span>
+        <h2 class="section-title reveal reveal-delay-1">Rechargez-vous en famille<br>ou entre <em>amis</em></h2>
+        <div class="divider reveal reveal-delay-2"></div>
+        <p class="reveal reveal-delay-2">
+          Face à la mer, dans le Golfe d'Ajaccio, A Casa Bianca est une résidence hôtelière
+          de 8 appartements-suites à taille humaine. Ici, vous profitez à la fois du confort
+          et des services d'un hôtel, et de l'indépendance d'une location de vacances.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Chaque suite dispose d'une cuisine équipée, d'une terrasse privée vue mer ou montagne,
+          et d'un accès direct à la plage de la Viva — l'une des plus belles plages
+          du Golfe d'Ajaccio, à deux minutes à pied.
+        </p>
+        <p class="reveal reveal-delay-3">
+          De la suite de 40 m² pour deux personnes jusqu'aux appartements familiaux de 100 m²
+          pour 6 personnes, certaines suites offrent en exclusivité une piscine ou un spa
+          privé sur la terrasse.
+        </p>
+        <div class="about-stats reveal reveal-delay-4">
+          <div><div class="stat-num">40–100</div><div class="stat-label">m² par suite</div></div>
+          <div><div class="stat-num">2–6</div><div class="stat-label">Personnes</div></div>
+          <div><div class="stat-num">4</div><div class="stat-label">Suites vue mer</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Nos Univers ──────────────────────── -->
+  <section id="univers">
+    <div class="section-header">
+      <span class="section-label reveal">Explorer</span>
+      <h2 class="section-title reveal reveal-delay-1">Nos Univers</h2>
+      <p class="reveal reveal-delay-2">Suites équipées, activités nautiques et services sur mesure — tout pour un séjour parfait en Corse.</p>
+    </div>
+    <div class="univers-grid">
+      <a href="suites.html" class="univers-card reveal reveal-delay-1">
+        <div class="univers-bg" style="background-image:url('https://a-casabianca.fr/wp-content/uploads/2022/01/Aitone_spa-mini-e1643114089213.jpeg')"></div>
+        <div class="univers-overlay"></div>
+        <span class="univers-number">01</span>
+        <div class="univers-content">
+          <p class="univers-label">Hébergement</p>
+          <h3 class="univers-title">Nos Suites</h3>
+          <p class="univers-desc">8 appartements-suites de 40 à 100 m² avec terrasses privées, cuisines équipées et vue mer ou montagne.</p>
+          <span class="btn-univers">Découvrir <i data-lucide="arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="activites.html" class="univers-card reveal reveal-delay-2">
+        <div class="univers-bg" style="background-image:url('https://a-casabianca.fr/wp-content/uploads/2021/11/La-plage-scaled-e1637270915720.jpg')"></div>
+        <div class="univers-overlay"></div>
+        <span class="univers-number">02</span>
+        <div class="univers-content">
+          <p class="univers-label">Découverte</p>
+          <h3 class="univers-title">Activités</h3>
+          <p class="univers-desc">Plage de la Viva, sports nautiques, randonnées dans le maquis et excursions dans le Golfe d'Ajaccio.</p>
+          <span class="btn-univers">Découvrir <i data-lucide="arrow-right"></i></span>
+        </div>
+      </a>
+      <a href="services.html" class="univers-card reveal reveal-delay-3">
+        <div class="univers-bg" style="background-image:url('https://a-casabianca.fr/wp-content/uploads/2021/11/Jardin-aromatique.jpeg')"></div>
+        <div class="univers-overlay"></div>
+        <span class="univers-number">03</span>
+        <div class="univers-content">
+          <p class="univers-label">Confort</p>
+          <h3 class="univers-title">Services</h3>
+          <p class="univers-desc">Petit-déjeuner panier, location de bateaux, jet ski, paddle, transferts et conciergerie personnalisée.</p>
+          <span class="btn-univers">Découvrir <i data-lucide="arrow-right"></i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Galerie ───────────────────────────── -->
+  <section id="galerie">
+    <div class="section-header">
+      <span class="section-label reveal">En images</span>
+      <h2 class="section-title reveal reveal-delay-1">La résidence & ses environs</h2>
+      <p class="reveal reveal-delay-2">Cliquez sur une photo pour l'agrandir.</p>
+    </div>
+    <div class="galerie-grid">
+      <div class="galerie-item span2 reveal">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-1-scaled.jpg" alt="A Casa Bianca" loading="lazy" data-lightbox data-gallery="residence" data-caption="La résidence" />
+      </div>
+      <div class="galerie-item reveal reveal-delay-1">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-2-scaled.jpg" alt="Intérieur suite" loading="lazy" data-lightbox data-gallery="residence" data-caption="Suite" />
+      </div>
+      <div class="galerie-item reveal reveal-delay-1">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-4-1-scaled.jpg" alt="Vue terrasse" loading="lazy" data-lightbox data-gallery="residence" data-caption="Terrasse" />
+      </div>
+      <div class="galerie-item reveal reveal-delay-2">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-5-scaled.jpg" alt="Vue mer" loading="lazy" data-lightbox data-gallery="residence" data-caption="Vue mer" />
+      </div>
+      <div class="galerie-item reveal reveal-delay-3">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-6-scaled.jpg" alt="Extérieur" loading="lazy" data-lightbox data-gallery="residence" data-caption="Extérieur" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Bons cadeaux ──────────────────────── -->
+  <section id="bons-cadeaux">
+    <div class="section-header">
+      <span class="section-label reveal">Idées cadeaux</span>
+      <h2 class="section-title reveal reveal-delay-1">Offrez la Corse</h2>
+      <p class="reveal reveal-delay-2">Des expériences uniques à offrir — nuit en suite jacuzzi, packs romantiques et EVJF. Livraison immédiate par email.</p>
+    </div>
+    <div class="gift-teaser-grid">
+      <a href="bons-cadeaux.html" class="gift-teaser-card reveal reveal-delay-1">
+        <div class="gift-teaser-icon"><i data-lucide="heart"></i></div>
+        <div class="gift-teaser-name">One Love</div>
+        <div class="gift-teaser-price">À partir de 420 €</div>
+        <p class="gift-teaser-desc">Nuit romantique en suite jacuzzi privatif avec champagne, décoration et petit-déjeuner en chambre.</p>
+      </a>
+      <a href="bons-cadeaux.html" class="gift-teaser-card reveal reveal-delay-2">
+        <div class="gift-teaser-icon"><i data-lucide="gem"></i></div>
+        <div class="gift-teaser-name">Foxy Lady</div>
+        <div class="gift-teaser-price">825 € pour 6</div>
+        <p class="gift-teaser-desc">L'EVJF parfait — nuit en suite, champagne, tapas et accessoires pour 6 personnes.</p>
+      </a>
+      <a href="bons-cadeaux.html" class="gift-teaser-card reveal reveal-delay-3">
+        <div class="gift-teaser-icon"><i data-lucide="wine"></i></div>
+        <div class="gift-teaser-name">Voodoo Child</div>
+        <div class="gift-teaser-price">223 € pour 2</div>
+        <p class="gift-teaser-desc">1 nuit en suite jacuzzi privatif avec petits-déjeuners et cocktails d'accueil.</p>
+      </a>
+      <a href="bons-cadeaux.html" class="gift-teaser-card reveal reveal-delay-4">
+        <div class="gift-teaser-icon"><i data-lucide="gift"></i></div>
+        <div class="gift-teaser-name">+ 4 autres bons</div>
+        <div class="gift-teaser-price">De 70 € à 825 €</div>
+        <p class="gift-teaser-desc">Tapas, dîner gastronomique, groupe d'amis — découvrez tous nos bons cadeaux disponibles.</p>
+      </a>
+    </div>
+    <div class="gift-teaser-footer reveal">
+      <a href="bons-cadeaux.html" class="btn-outline" style="border-color:rgba(255,255,255,0.3);color:#fff">
+        <i data-lucide="external-link"></i> Voir tous les bons cadeaux
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Avis ──────────────────────────────── -->
+  <section id="avis">
+    <div class="avis-header-row">
+      <div>
+        <span class="section-label reveal">Avis clients</span>
+        <h2 class="section-title reveal reveal-delay-1">Ils nous font <em>confiance</em></h2>
+      </div>
+      <div class="avis-score reveal">
+        <div class="avis-score-num">5.0</div>
+        <div class="avis-score-info">
+          <div class="avis-score-stars">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <div class="avis-score-label">sur TripAdvisor</div>
+        </div>
+      </div>
+    </div>
+    <div class="avis-grid">
+      <div class="avis-card reveal reveal-delay-1">
+        <div class="avis-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="avis-text">« Appartements propres et bien équipés. Personnel professionnel et sympathique, toujours disponible. »</p>
+        <div class="avis-author">Michel</div>
+        <div class="avis-platform">TripAdvisor</div>
+      </div>
+      <div class="avis-card reveal reveal-delay-2">
+        <div class="avis-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="avis-text">« Séjour très confortable avec un copieux petit-déjeuner. Équipe jeune et dynamique, super accueil ! »</p>
+        <div class="avis-author">Sonia</div>
+        <div class="avis-platform">TripAdvisor</div>
+      </div>
+      <div class="avis-card reveal reveal-delay-3">
+        <div class="avis-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="avis-text">« Hébergement de goût, excellent confort. Accueil chaleureux et service aux petits soins. »</p>
+        <div class="avis-author">Faustin</div>
+        <div class="avis-platform">TripAdvisor</div>
+      </div>
+      <div class="avis-card reveal reveal-delay-4">
+        <div class="avis-stars">
+          <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+        </div>
+        <p class="avis-text">« Superbe hébergement. Plage et commerces à deux pas. Je recommande vivement ! »</p>
+        <div class="avis-author">Patricia</div>
+        <div class="avis-platform">TripAdvisor</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" class="reveal">
+      <a href="https://www.tripadvisor.fr/Hotel_Review-g196483-d12906909-Reviews-A_Casa_Bianca-Porticcio_Corse_du_Sud_Corsica.html" class="btn-outline" target="_blank">
+        <i data-lucide="external-link"></i> Voir tous les avis
+      </a>
+    </div>
+  </section>
+
+  <!-- ── Localisation ──────────────────────── -->
+  <section id="localisation">
+    <div class="loc-inner">
+      <div class="loc-infos reveal">
+        <span class="section-label">Où nous trouver</span>
+        <h2 class="section-title">Porticcio,<br><em>Golfe d'Ajaccio</em></h2>
+        <ul class="loc-detail-list" style="margin-top:2rem">
+          <li class="loc-detail-item">
+            <div class="loc-icon-wrap"><i data-lucide="map-pin"></i></div>
+            <div class="loc-detail-text">
+              <strong>Adresse</strong>
+              <span>410 Route Départementale 55<br>20166 Porticcio, Corse du Sud</span>
+            </div>
+          </li>
+          <li class="loc-detail-item">
+            <div class="loc-icon-wrap"><i data-lucide="plane"></i></div>
+            <div class="loc-detail-text">
+              <strong>Aéroport d'Ajaccio</strong>
+              <span>15 minutes en voiture — transfert privé disponible</span>
+            </div>
+          </li>
+          <li class="loc-detail-item">
+            <div class="loc-icon-wrap"><i data-lucide="ship"></i></div>
+            <div class="loc-detail-text">
+              <strong>Port de Commerce d'Ajaccio</strong>
+              <span>20 minutes en voiture</span>
+            </div>
+          </li>
+          <li class="loc-detail-item">
+            <div class="loc-icon-wrap"><i data-lucide="waves"></i></div>
+            <div class="loc-detail-text">
+              <strong>Plage de la Viva</strong>
+              <span>2 minutes à pied — accès direct depuis la résidence</span>
+            </div>
+          </li>
+          <li class="loc-detail-item">
+            <div class="loc-icon-wrap"><i data-lucide="phone"></i></div>
+            <div class="loc-detail-text">
+              <strong>Téléphone</strong>
+              <span>+33 (0)7 85 26 31 36</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="loc-map reveal reveal-delay-2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3015.3!2d8.799279!3d41.888512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12dcd0000000001%3A0x0!2sA+Casa+Bianca+Porticcio!5e0!3m2!1sfr!2sfr!4v1"
+          width="600" height="450"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="A Casa Bianca — carte Porticcio">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────── -->
+  <section id="cta">
+    <span class="section-label reveal">2025–2026 — Réservations ouvertes</span>
+    <h2 class="section-title reveal reveal-delay-1">Votre escapade corse<br><em>vous attend</em></h2>
+    <p class="reveal reveal-delay-2">Séjour minimum 2 nuits (mars–mai, oct.) · 6 nuits en juillet-août · Taxe de séjour 1 €/pers./jour</p>
+    <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-cta reveal reveal-delay-3" target="_blank">
+      <i data-lucide="calendar"></i>&nbsp; Réserver mon séjour
+    </a>
+  </section>
+
+  <!-- ── Footer ───────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="A Casa Bianca" />
+          <p>Résidence hôtelière 8 suites à Porticcio, face à la mer dans le Golfe d'Ajaccio. Confort, indépendance et authenticité corse.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">La Résidence</a></li>
+            <li><a href="suites.html">Nos Suites</a></li>
+            <li><a href="activites.html">Activités</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Suites</h4>
+          <ul>
+            <li><a href="suites.html#aitone">Suite Aïtone</a></li>
+            <li><a href="suites.html#san-petru">Suite San Petru</a></li>
+            <li><a href="suites.html#chalet">Chalet de la Plage</a></li>
+            <li><a href="suites.html#paomia">Suite Paomia</a></li>
+            <li><a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" target="_blank">Disponibilités</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>410 Route Dép. 55<br>20166 Porticcio, Corse du Sud</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>+33 (0)7 85 26 31 36</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>contact@a-casabianca.fr</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 A Casa Bianca — Résidence Hôtelière, Porticcio. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/casabiancaporticcio/" class="social-link" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/casabiancaporticcio/" class="social-link" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.tripadvisor.fr/Hotel_Review-g196483-d12906909-Reviews-A_Casa_Bianca-Porticcio_Corse_du_Sud_Corsica.html" class="social-link" target="_blank" aria-label="TripAdvisor">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lightbox.js"></script>
+  <script src="common.js"></script>
+  <script>
+    document.getElementById('accueil').classList.add('loaded');
+    lucide.createIcons();
+  </script>
+</body>
+</html>

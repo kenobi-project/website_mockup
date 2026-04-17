@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activités à Porticcio — A Casa Bianca</title>
+  <meta name="description" content="Plage de la Viva, sports nautiques, randonnées dans le maquis, excursions dans le Golfe d'Ajaccio. Tout pour profiter de la Corse depuis A Casa Bianca." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    .page-hero { min-height: 52vh; padding-top: 0; }
+    .page-hero-bg {
+      background-image: url('https://a-casabianca.fr/wp-content/uploads/2021/11/La-plage-scaled-e1637270915720.jpg');
+      background-size: cover; background-position: center 60%;
+    }
+
+    /* ── Intro ──────────────────────────────── */
+    .activites-intro {
+      padding: 5rem 4vw; background: var(--white); text-align: center;
+    }
+    .activites-intro p {
+      max-width: 660px; margin: 1.4rem auto 0;
+      font-size: 1.05rem; font-weight: 300; line-height: 1.85; color: var(--text-light);
+    }
+
+    /* ── Featured Activity ──────────────────── */
+    .act-featured {
+      padding: 0 4vw 4rem; background: var(--white);
+    }
+    .act-featured-inner {
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.3fr 1fr;
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 8px 48px rgba(28,53,52,0.08);
+    }
+
+    .act-featured-img {
+      position: relative; min-height: 500px; overflow: hidden;
+    }
+    .act-featured-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 0.8s ease;
+    }
+    .act-featured-inner:hover .act-featured-img img { transform: scale(1.04); }
+
+    .act-featured-content {
+      background: var(--sand); padding: 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .act-badge {
+      display: inline-block; margin-bottom: 1.2rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--teal); color: #fff;
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; border-radius: 2px;
+    }
+
+    .act-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 400; color: var(--ink); line-height: 1.05; margin-bottom: 0.4rem;
+    }
+    .act-title em { font-style: italic; color: var(--teal); }
+
+    .act-divider { width: 36px; height: 2px; background: var(--teal); margin: 1.4rem 0; }
+
+    .act-desc {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.85;
+      color: var(--text-light); margin-bottom: 1.2rem;
+    }
+
+    .act-tags {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem;
+    }
+    .act-tag {
+      display: flex; align-items: center; gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      background: rgba(82,179,174,0.1); color: var(--teal-dark);
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+      border-radius: 2px; border: 1px solid rgba(82,179,174,0.2);
+    }
+    .act-tag [data-lucide] { width: 12px; height: 12px; }
+
+    /* ── Activités Grid ─────────────────────── */
+    .activites-grid-section {
+      padding: 0 4vw 5rem; background: var(--white);
+    }
+    .activites-grid-inner { max-width: 1300px; margin: 0 auto; }
+
+    .act-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;
+    }
+
+    .act-card {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 4px 24px rgba(28,53,52,0.07);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .act-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(28,53,52,0.12);
+    }
+
+    .act-card-img {
+      min-height: 260px; position: relative; overflow: hidden;
+    }
+    .act-card-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease; display: block;
+    }
+    .act-card:hover .act-card-img img { transform: scale(1.06); }
+
+    .act-card-body {
+      background: var(--sand); padding: 2.2rem 2rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+
+    .act-card-icon {
+      width: 44px; height: 44px;
+      background: rgba(82,179,174,0.12); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.9rem;
+      border: 1.5px solid rgba(82,179,174,0.2);
+    }
+    .act-card-icon [data-lucide] { width: 20px; height: 20px; stroke: var(--teal); }
+
+    .act-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 400; color: var(--ink); margin-bottom: 0.5rem;
+    }
+
+    .act-card-desc {
+      font-size: 0.86rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-light);
+    }
+
+    /* ── Porticcio Section ──────────────────── */
+    .porticcio-section {
+      padding: 6rem 4vw;
+      background: var(--teal-deep);
+    }
+    .porticcio-section .section-label { color: var(--teal-light); }
+    .porticcio-section .section-title { color: #fff; }
+
+    .porticcio-inner {
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .porticcio-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3.5rem;
+    }
+
+    .porticcio-photo {
+      border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3;
+    }
+    .porticcio-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+
+    .porticcio-fact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .porticcio-fact-item:last-child { border-bottom: none; }
+
+    .fact-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: rgba(82,179,174,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(82,179,174,0.25);
+    }
+    .fact-icon [data-lucide] { width: 18px; height: 18px; stroke: var(--teal-light); }
+
+    .fact-text strong {
+      display: block; font-size: 0.88rem; font-weight: 600;
+      color: rgba(255,255,255,0.9); margin-bottom: 0.2rem;
+    }
+    .fact-text span {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.6;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 1000px) {
+      .act-featured-inner { grid-template-columns: 1fr; }
+      .act-featured-img { min-height: 320px; }
+      .act-featured-content { padding: 2.5rem; }
+      .porticcio-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 720px) {
+      .act-grid { grid-template-columns: 1fr; }
+      .act-card { grid-template-columns: 1fr; }
+      .act-card-img { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────── -->
+  <nav id="navbar" class="solid">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="A Casa Bianca" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">La Résidence</a></li>
+      <li><a href="suites.html">Suites</a></li>
+      <li><a href="activites.html" class="active">Activités</a></li>
+      <li><a href="porticcio.html">Porticcio</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+      <li><a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-nav" target="_blank">Réserver</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────── -->
+  <div class="page-hero" style="padding-top:7rem">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Porticcio, Golfe d'Ajaccio</span>
+      <h1>Nos <em>Activités</em></h1>
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Accueil</a><span>/</span><span>Activités</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Intro ────────────────────────────── -->
+  <div class="activites-intro">
+    <span class="section-label reveal">La Corse sous tous ses aspects</span>
+    <h2 class="section-title reveal reveal-delay-1">La Corse à portée de main</h2>
+    <p class="reveal reveal-delay-2">
+      Idéalement située à 15 minutes de l'aéroport d'Ajaccio, A Casa Bianca vous ouvre les portes
+      d'une Corse authentique et variée. Mer cristalline, maquis parfumé, montagne corse
+      et gastronomie locale — il y en a pour tous les goûts.
+    </p>
+  </div>
+
+  <!-- ── Featured: Plage ──────────────────── -->
+  <div class="act-featured">
+    <div class="act-featured-inner reveal">
+      <div class="act-featured-img">
+        <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/La-plage-scaled-e1637270915720.jpg" alt="Plage de la Viva, Porticcio" loading="lazy" />
+      </div>
+      <div class="act-featured-content">
+        <span class="act-badge">À 2 minutes à pied</span>
+        <h2 class="act-title">Plage de<br><em>la Viva</em></h2>
+        <div class="act-divider"></div>
+        <p class="act-desc">
+          La résidence bénéficie d'un accès direct à la plage de la Viva, l'une des plus belles
+          plages de sable fin du Golfe d'Ajaccio. Eaux turquoise et transparentes, cadre naturel
+          préservé — un vrai bonheur dès le matin.
+        </p>
+        <p class="act-desc">
+          Depuis la plage, partez explorer les criques voisines à la nage ou en kayak,
+          ou simplement profitez du soleil corse — plus de 360 jours par an.
+        </p>
+        <div class="act-tags">
+          <span class="act-tag"><i data-lucide="umbrella"></i> Sable fin</span>
+          <span class="act-tag"><i data-lucide="fish"></i> Snorkeling</span>
+          <span class="act-tag"><i data-lucide="waves"></i> Sports nautiques</span>
+          <span class="act-tag"><i data-lucide="footprints"></i> Accès direct</span>
+        </div>
+        <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-primary" target="_blank">Réserver mon séjour</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Grille Activités ──────────────────── -->
+  <section class="activites-grid-section">
+    <div class="activites-grid-inner">
+      <div class="section-header" style="text-align:left; margin-bottom:3rem">
+        <span class="section-label reveal">À faire autour</span>
+        <h2 class="section-title reveal reveal-delay-1">Sports & <em>Loisirs</em></h2>
+      </div>
+
+      <div class="act-grid">
+
+        <!-- Sports nautiques -->
+        <div class="act-card reveal reveal-delay-1">
+          <div class="act-card-img">
+            <img src="https://a-casabianca.fr/wp-content/uploads/2021/12/jps-min.jpeg" alt="Sports nautiques Porticcio" loading="lazy" />
+          </div>
+          <div class="act-card-body">
+            <div class="act-card-icon"><i data-lucide="anchor"></i></div>
+            <h3 class="act-card-name">Sports Nautiques</h3>
+            <p class="act-card-desc">
+              Planche à voile, kitesurf, jet ski, wakeboard, bouée tractée et plongée sous-marine.
+              Porticcio est l'une des capitales des sports nautiques du golfe d'Ajaccio.
+              Nous proposons également la location de bateaux avec ou sans skipper.
+            </p>
+          </div>
+        </div>
+
+        <!-- Randonnée & Maquis -->
+        <div class="act-card reveal reveal-delay-2">
+          <div class="act-card-img">
+            <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Jardin-aromatique.jpeg" alt="Maquis corse" loading="lazy" />
+          </div>
+          <div class="act-card-body">
+            <div class="act-card-icon"><i data-lucide="footprints"></i></div>
+            <h3 class="act-card-name">Randonnée & Maquis</h3>
+            <p class="act-card-desc">
+              Situé au cœur du maquis, le village de Grosseto Prugna vous ouvre l'accès
+              à la montagne corse et à la région du haut Taravo. Sentiers balisés pour
+              tous niveaux, des balades familiales aux treks exigeants.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sorties en mer -->
+        <div class="act-card reveal reveal-delay-1">
+          <div class="act-card-img">
+            <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-5-scaled.jpg" alt="Sorties en mer Corse" loading="lazy" />
+          </div>
+          <div class="act-card-body">
+            <div class="act-card-icon"><i data-lucide="ship"></i></div>
+            <h3 class="act-card-name">Sorties en Mer</h3>
+            <p class="act-card-desc">
+              Excursions dans le Golfe d'Ajaccio, tour des îles Sanguinaires, découverte
+              des calanques de Piana et des criques isolées accessibles uniquement par la mer.
+              Location de bateaux avec skipper disponible sur réservation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Activités culturelles -->
+        <div class="act-card reveal reveal-delay-2">
+          <div class="act-card-img">
+            <img src="https://a-casabianca.fr/wp-content/uploads/2025/09/IMG-20250703-WA0005-1.jpg" alt="Ajaccio" loading="lazy" />
+          </div>
+          <div class="act-card-body">
+            <div class="act-card-icon"><i data-lucide="landmark"></i></div>
+            <h3 class="act-card-name">Culture & Découverte</h3>
+            <p class="act-card-desc">
+              Ajaccio, ville natale de Napoléon Bonaparte, à 20 minutes du port.
+              Musée Fesch, maison Bonaparte, marché couvert et gastronomie corse.
+              Porticcio s'anime en été pour devenir une destination festive et tendance.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Porticcio ─────────────────────────── -->
+  <section class="porticcio-section">
+    <div class="porticcio-inner">
+      <div class="section-header" style="text-align:left">
+        <span class="section-label reveal">La destination</span>
+        <h2 class="section-title reveal reveal-delay-1">Pourquoi <em>Porticcio</em> ?</h2>
+      </div>
+      <div class="porticcio-grid">
+        <div class="porticcio-photo reveal">
+          <img src="https://a-casabianca.fr/wp-content/uploads/2021/11/Les-photos-6-scaled.jpg" alt="Porticcio, Corse du Sud" loading="lazy" />
+        </div>
+        <div class="porticcio-facts reveal reveal-delay-2">
+          <div class="porticcio-fact-item">
+            <div class="fact-icon"><i data-lucide="plane"></i></div>
+            <div class="fact-text">
+              <strong>15 min de l'aéroport d'Ajaccio</strong>
+              <span>Arrivée facilitée, pas de long trajet — vous êtes au bord de mer en moins de 20 minutes.</span>
+            </div>
+          </div>
+          <div class="porticcio-fact-item">
+            <div class="fact-icon"><i data-lucide="waves"></i></div>
+            <div class="fact-text">
+              <strong>Accès direct à la plage de la Viva</strong>
+              <span>Sable fin, eaux turquoise, l'une des meilleures plages du Golfe d'Ajaccio.</span>
+            </div>
+          </div>
+          <div class="porticcio-fact-item">
+            <div class="fact-icon"><i data-lucide="sun"></i></div>
+            <div class="fact-text">
+              <strong>360+ jours de soleil par an</strong>
+              <span>La Corse du Sud bénéficie d'un ensoleillement exceptionnel, idéal pour profiter de l'extérieur.</span>
+            </div>
+          </div>
+          <div class="porticcio-fact-item">
+            <div class="fact-icon"><i data-lucide="shopping-bag"></i></div>
+            <div class="fact-text">
+              <strong>Commerces et restaurants à proximité</strong>
+              <span>Supermarchés, boulangeries, restaurants et épiceries fines accessibles à pied.</span>
+            </div>
+          </div>
+          <div class="porticcio-fact-item">
+            <div class="fact-icon"><i data-lucide="compass"></i></div>
+            <div class="fact-text">
+              <strong>Base idéale pour explorer la Corse</strong>
+              <span>Bonifacio, les calanques de Piana, le GR20 — tout est accessible depuis Porticcio.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────── -->
+  <section id="cta">
+    <span class="section-label reveal">Votre séjour</span>
+    <h2 class="section-title reveal reveal-delay-1">Prêt à explorer<br><em>la Corse</em> ?</h2>
+    <p class="reveal reveal-delay-2">Notre conciergerie organise toutes vos activités sur mesure — il suffit de demander.</p>
+    <a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-cta reveal reveal-delay-3" target="_blank">✦ &nbsp;Réserver mon séjour</a>
+  </section>
+
+  <!-- ── Footer ───────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="A Casa Bianca" />
+          <p>Résidence hôtelière 8 suites à Porticcio, face à la mer dans le Golfe d'Ajaccio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="suites.html">Nos Suites</a></li>
+            <li><a href="activites.html">Activités</a></li>
+            <li><a href="porticcio.html">Porticcio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Activités</h4>
+          <ul>
+            <li><a href="#">Plage de la Viva</a></li>
+            <li><a href="#">Sports Nautiques</a></li>
+            <li><a href="#">Randonnée & Maquis</a></li>
+            <li><a href="#">Sorties en mer</a></li>
+            <li><a href="#">Ajaccio & Culture</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin"></i>
+            <span>410 Route Dép. 55<br>20166 Porticcio, Corse du Sud</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone"></i>
+            <span>+33 (0)7 85 26 31 36</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail"></i>
+            <span>contact@a-casabianca.fr</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 A Casa Bianca — Résidence Hôtelière, Porticcio. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/casabiancaporticcio/" class="social-link" target="_blank">ig</a>
+          <a href="https://www.facebook.com/casabiancaporticcio/" class="social-link" target="_blank">fb</a>
+          <a href="https://www.tripadvisor.fr/Hotel_Review-g196483-d12906909-Reviews-A_Casa_Bianca-Porticcio_Corse_du_Sud_Corsica.html" class="social-link" target="_blank">ta</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

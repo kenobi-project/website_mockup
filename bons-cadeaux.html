@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bons Cadeaux — A Casa Bianca, Porticcio</title>
+  <meta name="description" content="Offrez une escapade en Corse avec nos bons cadeaux — nuits en suite jacuzzi, dîners, packs romantiques et EVJF. Livraison immédiate en ligne." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    .page-hero { min-height: 48vh; padding-top: 0; }
+    .page-hero-bg {
+      background-image: url('https://a-casabianca.fr/wp-content/uploads/2021/11/celebrations.jpeg');
+      background-size: cover; background-position: center;
+    }
+
+    /* ── Intro ──────────────────────────────── */
+    .gift-intro {
+      padding: 5rem 4vw; background: var(--white); text-align: center;
+    }
+    .gift-intro p {
+      max-width: 620px; margin: 1.4rem auto 0;
+      font-size: 1.05rem; font-weight: 300; line-height: 1.85; color: var(--text-light);
+    }
+
+    /* ── Tags catégories ────────────────────── */
+    .gift-categories {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.8rem; flex-wrap: wrap;
+      margin: 0 4vw 3rem;
+    }
+    .cat-tag {
+      padding: 0.4rem 1.1rem;
+      background: transparent; color: var(--text-light);
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 50px; cursor: pointer; transition: all 0.25s;
+    }
+    .cat-tag.active, .cat-tag:hover {
+      background: var(--teal); border-color: var(--teal); color: #fff;
+    }
+
+    /* ── Grille ─────────────────────────────── */
+    .gift-section { padding: 0 4vw 6rem; background: var(--white); }
+    .gift-inner { max-width: 1300px; margin: 0 auto; }
+
+    .gift-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+
+    /* ── Carte cadeau ───────────────────────── */
+    .gift-card {
+      background: var(--white);
+      border: 1px solid var(--sand-dark);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex; flex-direction: column;
+    }
+    .gift-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 56px rgba(28,53,52,0.11);
+    }
+
+    .gift-card-visual {
+      position: relative; aspect-ratio: 16/9; overflow: hidden;
+    }
+    .gift-card-bg {
+      width: 100%; height: 100%;
+      background-size: cover; background-position: center;
+      transition: transform 0.7s ease;
+    }
+    .gift-card:hover .gift-card-bg { transform: scale(1.05); }
+
+    .gift-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(28,53,52,0.7) 0%, transparent 60%);
+    }
+
+    .gift-card-price {
+      position: absolute; top: 1.2rem; left: 1.2rem;
+      background: var(--teal); color: #fff;
+      padding: 0.35rem 0.9rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400;
+      border-radius: 3px;
+    }
+
+    .gift-card-cat {
+      position: absolute; bottom: 1.2rem; left: 1.2rem;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .gift-card-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; }
+
+    .gift-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 400; color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .gift-card-for {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem;
+    }
+
+    .gift-card-desc {
+      font-size: 0.88rem; font-weight: 300; line-height: 1.8;
+      color: var(--text-light); flex: 1; margin-bottom: 1.5rem;
+    }
+
+    .gift-card-includes {
+      list-style: none; margin-bottom: 1.8rem;
+    }
+    .gift-card-includes li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem; font-weight: 400; color: var(--ink);
+      padding: 0.4rem 0; border-bottom: 1px solid var(--sand);
+    }
+    .gift-card-includes li:last-child { border-bottom: none; }
+    .gift-card-includes li [data-lucide] { stroke: var(--teal); width: 15px; height: 15px; flex-shrink: 0; }
+
+    .gift-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.4rem; border-top: 1px solid var(--sand-dark);
+      gap: 1rem;
+    }
+
+    .gift-price-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 400; color: var(--teal); line-height: 1;
+    }
+    .gift-price-note { font-size: 0.68rem; color: var(--text-light); margin-top: 0.2rem; }
+
+    .btn-gift {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      background: var(--teal); color: #fff;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      border: 2px solid var(--teal); border-radius: var(--radius);
+      transition: all var(--transition); flex-shrink: 0;
+    }
+    .btn-gift:hover { background: transparent; color: var(--teal); }
+
+    /* ── Featured (large card) ──────────────── */
+    .gift-card.featured {
+      grid-column: span 3;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .gift-card.featured .gift-card-visual {
+      aspect-ratio: auto; min-height: 380px;
+    }
+    .gift-card.featured .gift-card-body {
+      padding: 3rem;
+    }
+    .gift-card.featured .gift-card-name { font-size: 2.4rem; }
+
+    /* ── Info banner ────────────────────────── */
+    .gift-info {
+      background: var(--teal-deep);
+      border-radius: var(--radius);
+      padding: 2.4rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+    .gift-info-text .section-label { color: var(--teal-light); }
+    .gift-info-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: #fff; margin-top: 0.4rem;
+    }
+    .gift-info-text p {
+      font-size: 0.88rem; font-weight: 300; color: rgba(255,255,255,0.55);
+      margin-top: 0.5rem; max-width: 420px; line-height: 1.7;
+    }
+    .gift-info-details {
+      display: flex; flex-direction: column; gap: 0.8rem; flex-shrink: 0;
+    }
+    .gift-info-detail {
+      display: flex; align-items: center; gap: 0.7rem;
+      font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.6);
+    }
+    .gift-info-detail [data-lucide] { stroke: var(--teal-light); width: 16px; height: 16px; }
+
+    /* ── Gradient backgrounds for cards ─────── */
+    .bg-romantic  { background: linear-gradient(135deg, #2a1a20 0%, #7a3050 50%, #c56080 100%); }
+    .bg-evjf      { background: linear-gradient(135deg, #1a1a3a 0%, #503080 50%, #9060c0 100%); }
+    .bg-sejour    { background: linear-gradient(135deg, #1C3534 0%, #2d6460 50%, #52b3ae 100%); }
+    .bg-gastro    { background: linear-gradient(135deg, #2a1a0a 0%, #7a4a20 50%, #c07840 100%); }
+    .bg-group     { background: linear-gradient(135deg, #0a2a1a 0%, #205040 50%, #40907a 100%); }
+    .bg-prestige  { background: linear-gradient(135deg, #1a1000 0%, #604800 50%, var(--gold) 100%); }
+
+    /* ── Responsive ─────────────────────────── */
+    @media (max-width: 1100px) {
+      .gift-card.featured { grid-column: span 2; }
+    }
+    @media (max-width: 900px) {
+      .gift-grid { grid-template-columns: repeat(2, 1fr); }
+      .gift-card.featured { grid-column: span 2; grid-template-columns: 1fr; }
+      .gift-card.featured .gift-card-visual { min-height: 260px; }
+    }
+    @media (max-width: 600px) {
+      .gift-grid { grid-template-columns: 1fr; }
+      .gift-card.featured { grid-column: span 1; }
+      .gift-info { flex-direction: column; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────── -->
+  <nav id="navbar" class="solid">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="A Casa Bianca" />
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#about">La Résidence</a></li>
+      <li><a href="suites.html">Suites</a></li>
+      <li><a href="activites.html">Activités</a></li>
+      <li><a href="porticcio.html">Porticcio</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="bons-cadeaux.html" class="active">Bons Cadeaux</a></li>
+      <li><a href="https://acasabiancaporticcio.thais-hotel.com/direct-booking/calendar" class="btn-nav" target="_blank">Réserver</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────── -->
+  <div class="page-hero" style="padding-top:7rem">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <span class="section-label">Offrir la Corse</span>
+      <h1>Bons <em>Cadeaux</em></h1>
+      <div class="page-hero-breadcrumb">
+        <a href="index.html">Accueil</a><span>/</span><span>Bons Cadeaux</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Intro ────────────────────────────── -->
+  <div class="gift-intro">
+    <span class="section-label reveal">Livraison immédiate par email</span>
+    <h2 class="section-title reveal reveal-delay-1">Offrez un moment<br><em>inoubliable</em> en Corse</h2>
+    <p class="reveal reveal-delay-2">
+      Anniversaires, mariages, Saint-Valentin ou simplement pour faire plaisir — nos bons cadeaux
+      offrent une expérience unique à Porticcio. Du dîner romantique à la nuit en suite avec jacuzzi
+      privé, il y en a pour tous les budgets et toutes les occasions.
+    </p>
+  </div>
+
+  <!-- ── Grille cadeaux ───────────────────── -->
+  <section class="gift-section">
+    <div class="gift-inner">
+
+      <div class="gift-categories reveal">
+        <button class="cat-tag active">Tous</button>
+        <button class="cat-tag">Séjour</button>
+        <button class="cat-tag">Romantique</button>
+        <button class="cat-tag">Groupe</button>
+        <button class="cat-tag">Gastronomie</button>
+      </div>
+
+      <div class="gift-grid">
+
+        <!-- One Love – Featured -->
+        <div class="gift-card featured reveal">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-romantic"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">420 €</span>
+            <span class="gift-card-cat">Séjour · Romantique · Pour 2</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 2 personnes · Séjour romantique</span>
+            <h2 class="gift-card-name">One Love</h2>
+            <p class="gift-card-desc">
+              La nuit romantique par excellence. Suite avec jacuzzi privatif, décoration de charme,
+              champagne d'accueil, attentions sucrées, love box et petit-déjeuner en chambre le lendemain.
+              Tout est pensé pour créer un souvenir unique.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> 1 nuit en suite avec jacuzzi privé</li>
+              <li><i data-lucide="check"></i> Décoration romantique (pétales, bougies)</li>
+              <li><i data-lucide="check"></i> Bouteille de champagne</li>
+              <li><i data-lucide="check"></i> Attentions gourmandes & love box</li>
+              <li><i data-lucide="check"></i> Petit-déjeuner en chambre</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">420 €</div>
+                <div class="gift-price-note">Pour 2 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11083" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voodoo Child -->
+        <div class="gift-card reveal reveal-delay-1">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-sejour"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">223 €</span>
+            <span class="gift-card-cat">Séjour · Pour 2</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 2 personnes · 1 nuit</span>
+            <h3 class="gift-card-name">Voodoo Child</h3>
+            <p class="gift-card-desc">
+              Une escale intime d'une nuit en suite avec jacuzzi privé.
+              Petit-déjeuner servi en chambre et deux cocktails (avec ou sans alcool)
+              pour un début de séjour en beauté.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> 1 nuit en suite avec jacuzzi privé</li>
+              <li><i data-lucide="check"></i> Petits-déjeuners en chambre</li>
+              <li><i data-lucide="check"></i> 2 cocktails inclus</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">223 €</div>
+                <div class="gift-price-note">Pour 2 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11066" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Light My Fire -->
+        <div class="gift-card reveal reveal-delay-2">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-prestige"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">385 €</span>
+            <span class="gift-card-cat">Séjour + Dîner · Pour 2</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 2 personnes · Nuit + Dîner</span>
+            <h3 class="gift-card-name">Light My Fire</h3>
+            <p class="gift-card-desc">
+              La formule complète : nuit en suite jacuzzi privatif, dîner gastronomique
+              en 4 services avec accords mets et vins, puis petit-déjeuner en chambre
+              pour une expérience de A à Z.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> 1 nuit en suite avec jacuzzi privé</li>
+              <li><i data-lucide="check"></i> Dîner gastronomique</li>
+              <li><i data-lucide="check"></i> Petits-déjeuners en chambre</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">385 €</div>
+                <div class="gift-price-note">Pour 2 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11071" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foxy Lady -->
+        <div class="gift-card reveal reveal-delay-1">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-evjf"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">825 €</span>
+            <span class="gift-card-cat">EVJF · Pour 6</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 6 personnes · EVJF</span>
+            <h3 class="gift-card-name">Foxy Lady</h3>
+            <p class="gift-card-desc">
+              Le rendez-vous 100 % féminin. Une nuit en suite jacuzzi pour 6,
+              champagne, plateau de tapas, box accessoires et 6 coffrets Madamiccella
+              pour une nuit inoubliable entre filles.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> 1 nuit en suite jacuzzi (6 pers.)</li>
+              <li><i data-lucide="check"></i> Champagne & plateau de tapas</li>
+              <li><i data-lucide="check"></i> Box accessoires + 6 coffrets Madamiccella</li>
+              <li><i data-lucide="check"></i> Petits-déjeuners inclus</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">825 €</div>
+                <div class="gift-price-note">Pour 6 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11096" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sun is Shining -->
+        <div class="gift-card reveal reveal-delay-2">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-group"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">825 €</span>
+            <span class="gift-card-cat">Groupe · Pour 6</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 6 personnes · Groupe</span>
+            <h3 class="gift-card-name">Sun Is Shining</h3>
+            <p class="gift-card-desc">
+              La grande escapade en groupe. Suite jacuzzi privatif pour 6 personnes,
+              petits-déjeuners, plateau apéritif, champagne, décoration spéciale et jeux
+              pour une nuit entre amis mémorable.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> 1 nuit en suite jacuzzi (6 pers.)</li>
+              <li><i data-lucide="check"></i> Petits-déjeuners inclus</li>
+              <li><i data-lucide="check"></i> Plateau apéritif + champagne</li>
+              <li><i data-lucide="check"></i> Décoration & jeux inclus</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">825 €</div>
+                <div class="gift-price-note">Pour 6 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11102" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Natural Mystique -->
+        <div class="gift-card reveal reveal-delay-1">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-gastro"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">70 €</span>
+            <span class="gift-card-cat">Gastronomie · Tapas · Pour 2</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 2 personnes · Apéritif Tapas</span>
+            <h3 class="gift-card-name">Natural Mystique</h3>
+            <p class="gift-card-desc">
+              Apéritif découverte avec un plateau de tapas de saison et deux cocktails
+              avec ou sans alcool. L'idéal pour une première visite ou offrir
+              un moment gourmand à petit prix.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> Plateau de tapas de saison</li>
+              <li><i data-lucide="check"></i> 2 cocktails (avec ou sans alcool)</li>
+              <li><i data-lucide="check"></i> Valable de 2 à 6 personnes</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">70 €</div>
+                <div class="gift-price-note">Pour 2 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-gastronomie-tapas-11048" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pimper's Paradise -->
+        <div class="gift-card reveal reveal-delay-2">
+          <div class="gift-card-visual">
+            <div class="gift-card-bg bg-gastro"></div>
+            <div class="gift-card-overlay"></div>
+            <span class="gift-card-price">160 €</span>
+            <span class="gift-card-cat">Gastronomie · Dîner · Pour 2</span>
+          </div>
+          <div class="gift-card-body">
+            <span class="gift-card-for">Pour 2 personnes · Dîner gastronomique</span>
+            <h3 class="gift-card-name">Pimper's Paradise</h3>
+            <p class="gift-card-desc">
+              Un dîner gastronomique en 4 services avec les accords mets et vins pour
+              deux personnes. Une expérience culinaire complète pour célébrer
+              un événement ou simplement se faire plaisir.
+            </p>
+            <ul class="gift-card-includes">
+              <li><i data-lucide="check"></i> Dîner 4 services</li>
+              <li><i data-lucide="check"></i> Accords mets et vins</li>
+              <li><i data-lucide="check"></i> Valable de 2 à 6 personnes</li>
+            </ul>
+            <div class="gift-card-footer">
+              <div>
+                <div class="gift-price-big">160 €</div>
+                <div class="gift-price-note">Pour 2 personnes</div>
+              </div>
+              <a href="https://acasabianca.bonkdo.com/cadeau-gastronomie-11059" class="btn-gift" target="_blank">
+                <i data-lucide="gift"></i> Offrir
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /gift-grid -->
+
+      <!-- Info banner -->
+      <div class="gift-info reveal">
+        <div class="gift-info-text">
+          <span class="section-label">Bons cadeaux</span>
+          <h3>Valables 365 jours</h3>
+          <p>Tous nos bons cadeaux sont valables un an à partir de la date d'achat.
+          Livraison immédiate par email. Achat 100 % sécurisé via notre plateforme partenaire Bonkdo.</p>
+        </div>
+        <div class="gift-info-details">
+          <div class="gift-info-detail">
+            <i data-lucide="mail"></i> Livraison instantanée par email
+          </div>
+          <div class="gift-info-detail">
+            <i data-lucide="calendar"></i> Validité 365 jours
+          </div>
+          <div class="gift-info-detail">
+            <i data-lucide="shield-check"></i> Paiement sécurisé
+          </div>
+          <div class="gift-info-detail">
+            <i data-lucide="printer"></i> Imprimable ou numérique
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────── -->
+  <section id="cta">
+    <span class="section-label reveal">Personnalisé</span>
+    <h2 class="section-title reveal reveal-delay-1">Montant libre ?<br><em>C'est possible aussi.</em></h2>
+    <p class="reveal reveal-delay-2">Créez un bon cadeau ou une cagnotte avec le montant de votre choix directement sur notre plateforme.</p>
+    <a href="https://acasabianca.bonkdo.com/fr/" class="btn-cta reveal reveal-delay-3" target="_blank">
+      <i data-lucide="external-link"></i> &nbsp;Voir tous les bons cadeaux
+    </a>
+  </section>
+
+  <!-- ── Footer ───────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="A Casa Bianca" />
+          <p>Résidence hôtelière 8 suites à Porticcio, face à la mer dans le Golfe d'Ajaccio.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="suites.html">Nos Suites</a></li>
+            <li><a href="activites.html">Activités</a></li>
+            <li><a href="porticcio.html">Porticcio</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="bons-cadeaux.html">Bons Cadeaux</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Bons Cadeaux</h4>
+          <ul>
+            <li><a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11083" target="_blank">One Love</a></li>
+            <li><a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11066" target="_blank">Voodoo Child</a></li>
+            <li><a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11096" target="_blank">Foxy Lady (EVJF)</a></li>
+            <li><a href="https://acasabianca.bonkdo.com/cadeau-sejour-hotel-11102" target="_blank">Sun Is Shining</a></li>
+            <li><a href="https://acasabianca.bonkdo.com/fr/" target="_blank">Tous les cadeaux</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>410 Route Dép. 55<br>20166 Porticcio, Corse du Sud</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.09 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <span>+33 (0)7 85 26 31 36</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg class="fci-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>contact@a-casabianca.fr</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 A Casa Bianca — Résidence Hôtelière, Porticcio. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/casabiancaporticcio/" class="social-link" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/casabiancaporticcio/" class="social-link" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.tripadvisor.fr/Hotel_Review-g196483-d12906909-Reviews-A_Casa_Bianca-Porticcio_Corse_du_Sud_Corsica.html" class="social-link" target="_blank" aria-label="TripAdvisor">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
